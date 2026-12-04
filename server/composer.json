@@ -1,0 +1,10 @@
+{
+    "name": "romane/prograiii-server",
+    "description": "Backend sistema de alquiler de vehiculos",
+    "type": "project",
+    "license": "proprietary",
+    "minimum-stability": "stable",
+    "require": {
+        "illuminate/database": "^13.45"
+    }
+}
