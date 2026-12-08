@@ -5,6 +5,12 @@
     "license": "proprietary",
     "minimum-stability": "stable",
     "require": {
-        "illuminate/database": "^13.45"
+        "illuminate/database": "^13.45",
+        "vlucas/phpdotenv": "^5.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
     }
 }

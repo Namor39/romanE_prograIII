@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Alquiler de Vehículos</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Alquiler de Vehículos</h1>
+        <p>Administración de vehículos, clientes y alquileres</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#vehiculos">Vehículos</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#alquileres">Alquileres</a>
+        <a href="#devoluciones">Devoluciones</a>
+    </nav>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Panel principal</h2>
+            <p>Bienvenido al sistema de gestión de alquiler de vehículos.</p>
+            <p>Seleccioná una sección del menú para comenzar.</p>
+        </section>
+
+        <section id="vehiculos">
+            <h2>Gestión de vehículos</h2>
+
+            <h3>Registrar vehículo</h3>
+
+            <form id="formVehiculo">
+                <label for="patente">Patente:</label>
+                <input type="text" id="patente" required>
+
+                <label for="marca">Marca:</label>
+                <input type="text" id="marca" required>
+
+                <label for="modelo">Modelo:</label>
+                <input type="text" id="modelo" required>
+
+                <label for="precio_por_dia">Precio por día:</label>
+                <input type="number" id="precio_por_dia" min="0.01" step="0.01" required>
+
+                <button type="submit">Registrar vehículo</button>
+            </form>
+
+            <h3>Vehículos registrados</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patente</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Precio por día</th>
+                        <th>Disponible</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVehiculos"></tbody>
+            </table>
+        </section>
+
+        <section id="clientes">
+            <h2>Gestión de clientes</h2>
+
+            <h3>Registrar cliente</h3>
+
+            <form id="formCliente">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" required>
+
+                <label for="dni">DNI:</label>
+                <input type="text" id="dni" required>
+
+                <label for="licencia_conducir">Licencia de conducir:</label>
+                <input type="text" id="licencia_conducir" required>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="text" id="telefono" required>
+
+                <button type="submit">Registrar cliente</button>
+            </form>
+
+            <h3>Clientes registrados</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>DNI</th>
+                        <th>Licencia</th>
+                        <th>Teléfono</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes"></tbody>
+            </table>
+        </section>
+
+        <section id="alquileres">
+            <h2>Gestión de alquileres</h2>
+
+            <h3>Registrar alquiler</h3>
+
+            <form id="formAlquiler">
+                <label for="vehiculo_id">Vehículo:</label>
+                <select id="vehiculo_id" required>
+                    <option value="">Seleccione un vehículo</option>
+                </select>
+
+                <label for="cliente_id">Cliente:</label>
+                <select id="cliente_id" required>
+                    <option value="">Seleccione un cliente</option>
+                </select>
+
+                <label for="fecha_inicio">Fecha de inicio:</label>
+                <input type="date" id="fecha_inicio" required>
+
+                <label for="fecha_fin_prevista">Fecha de fin prevista:</label>
+                <input type="date" id="fecha_fin_prevista" required>
+
+                <button type="submit">Registrar alquiler</button>
+            </form>
+
+            <h3>Alquileres registrados</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehículo</th>
+                        <th>Cliente</th>
+                        <th>Inicio</th>
+                        <th>Fin previsto</th>
+                        <th>Importe total</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaAlquileres"></tbody>
+            </table>
+        </section>
+
+        <section id="devoluciones">
+            <h2>Devoluciones</h2>
+            <p>Alquileres activos y registro de devoluciones.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehículo</th>
+                        <th>Cliente</th>
+                        <th>Inicio</th>
+                        <th>Fin previsto</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaDevoluciones"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Sistema de Alquiler de Vehículos - Programación III</p>
+    </footer>
+
+</body>
+</html>

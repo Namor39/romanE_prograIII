@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Si el archivo o directorio solicitado existe, no reescribir
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Enviar las solicitudes restantes al enrutador PHP
+RewriteRule ^ index.php [QSA,L]
